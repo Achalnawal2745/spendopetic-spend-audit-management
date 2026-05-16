@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "SpendOptic | Clarity for Your AI Infrastructure Costs",
@@ -52,11 +53,11 @@ export default function RootLayout({
               SPEND<span className="premium-gradient">OPTIC</span>
             </div>
             <div style={{ display: 'flex', gap: '2rem', alignItems: 'center' }}>
-              <a href="#how-it-works" style={{ color: 'var(--text-muted)' }}>Pricing</a>
-              <a href="#about" style={{ color: 'var(--text-muted)' }}>Docs</a>
-              <button className="btn-primary" style={{ padding: '0.6rem 1.5rem', fontSize: '0.9rem' }}>
-                Login
-              </button>
+              <Link href="#how-it-works" style={{ color: 'var(--text-muted)' }}>Pricing</Link>
+              <Link href="#features" style={{ color: 'var(--text-muted)' }}>Features</Link>
+              <Link href="/audit-new" className="btn-primary" style={{ padding: '0.5rem 1.2rem', fontSize: '0.9rem', textDecoration: 'none' }}>
+                Start Free Audit
+              </Link>
             </div>
           </div>
         </nav>

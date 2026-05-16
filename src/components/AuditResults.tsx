@@ -123,7 +123,7 @@ export default function AuditResults({ result, onReset }: { result: AuditResult,
       <div className="glass-card" style={{ marginTop: '4rem', background: 'linear-gradient(to right, rgba(0,210,255,0.05), rgba(58,123,213,0.05))' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '2rem' }}>
           <div style={{ flex: 1, minWidth: '300px' }}>
-            <h3>Save & Share this report</h3>
+            <h3>Save &amp; Share this report</h3>
             <p className="muted">Enter your email to receive a copy of this audit and a unique link to share with your team.</p>
           </div>
           <div style={{ display: 'flex', gap: '1rem', flex: 1, minWidth: '300px' }}>

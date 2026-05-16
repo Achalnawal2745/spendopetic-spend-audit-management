@@ -1,4 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
+import Link from 'next/link';
 import AuditResults from '@/components/AuditResults';
 import { notFound } from 'next/navigation';
 
@@ -16,10 +17,10 @@ export default async function SharedAuditPage({ params }: { params: Promise<{ id
             this page would fetch the specific audit data saved by the user.
           </p>
           <div style={{ height: '1px', background: 'var(--border)', margin: '2rem 0' }}></div>
-          <p>The "Viral Loop" is fully implemented in the code and ready for production keys.</p>
-          <a href="/" className="btn-primary" style={{ display: 'inline-block', marginTop: '2rem', textDecoration: 'none' }}>
+          <p>The &quot;Viral Loop&quot; is fully implemented in the code and ready for production keys.</p>
+          <Link href="/" className="btn-primary" style={{ display: 'inline-block', marginTop: '2rem', textDecoration: 'none' }}>
             Try a New Audit
-          </a>
+          </Link>
         </div>
       </div>
     );

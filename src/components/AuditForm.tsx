@@ -29,9 +29,18 @@ export default function AuditForm({ onComplete }: { onComplete: (result: AuditRe
 
   // Persistence logic
   useEffect(() => {
-    const saved = localStorage.getItem('audit_form_state');
-    if (saved) {
-      setTools(JSON.parse(saved));
+    if (typeof window !== 'undefined') {
+      const saved = localStorage.getItem('audit_form_state');
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          if (parsed && Array.isArray(parsed)) {
+            setTimeout(() => setTools(parsed), 0);
+          }
+        } catch (e) {
+          console.error('Failed to parse saved state');
+        }
+      }
     }
   }, []);
 
@@ -128,6 +137,7 @@ export default function AuditForm({ onComplete }: { onComplete: (result: AuditRe
         </div>
       )}
 
+      <p className="muted">Enter your current AI stack. We&apos;ll calculate the most efficient path forward.</p>
       <button 
         className="btn-primary" 
         disabled={tools.length === 0}

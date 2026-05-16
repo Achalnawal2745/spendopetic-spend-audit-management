@@ -36,7 +36,7 @@ export async function POST(req: Request) {
     }
 
     return NextResponse.json({ id: auditId });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error('Save Audit Error:', error);
     return NextResponse.json({ id: 'demo-' + Math.random().toString(36).substr(2, 9) });
   }

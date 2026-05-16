@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import AuditForm from '@/components/AuditForm';
 import AuditResults from '@/components/AuditResults';
 import { AuditResult } from '@/lib/audit-engine';
@@ -38,15 +39,15 @@ export default function Home() {
           <div style={{ marginTop: '8rem', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2rem' }}>
             <div className="glass-card">
               <p style={{ fontStyle: 'italic', fontSize: '1.1rem', marginBottom: '1rem' }}>
-                "The audit took 2 minutes and found $12k in annual overspend we didn't even know we had. Switching to Credex credits was a no-brainer."
+                &quot;The audit took 2 minutes and found $12k in annual overspend we didn&apos;t even know we had. Switching to Credex credits was a no-brainer.&quot;
               </p>
-              <p className="muted" style={{ fontWeight: '600' }}>— Sarah J., CTO at Flux</p>
+              <p className="muted" style={{ fontWeight: '600' }}>&mdash; Sarah J., CTO at Flux</p>
             </div>
             <div className="glass-card">
               <p style={{ fontStyle: 'italic', fontSize: '1.1rem', marginBottom: '1rem' }}>
-                "Finally, a 'Mint' for my AI tools. The reasoning was so solid our CFO approved the switch immediately."
+                &quot;Finally, a &apos;Mint&apos; for my AI tools. The reasoning was so solid our CFO approved the switch immediately.&quot;
               </p>
-              <p className="muted" style={{ fontWeight: '600' }}>— David K., Head of Engineering at ScaleUp</p>
+              <p className="muted" style={{ fontWeight: '600' }}>&mdash; David K., Head of Engineering at ScaleUp</p>
             </div>
           </div>
         </div>
@@ -59,12 +60,12 @@ export default function Home() {
         <div className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <div>
             <span style={{ fontWeight: '800', fontSize: '1.2rem', color: 'var(--primary)' }}>CREDEX</span>
-            <span style={{ marginLeft: '1rem', color: 'var(--text-muted)' }}>© 2026 SpendOptic</span>
+            <span style={{ marginLeft: '1rem', color: 'var(--text-muted)' }}>&copy; 2026 SpendOptic</span>
           </div>
           <div style={{ display: 'flex', gap: '2rem', color: 'var(--text-muted)' }}>
-            <a href="#" className="hover-white">Privacy</a>
-            <a href="#" className="hover-white">Terms</a>
-            <a href="#" className="hover-white">Twitter</a>
+            <Link href="#" className="hover-white">Privacy</Link>
+            <Link href="#" className="hover-white">Terms</Link>
+            <Link href="#" className="hover-white">Twitter</Link>
           </div>
         </div>
       </footer>

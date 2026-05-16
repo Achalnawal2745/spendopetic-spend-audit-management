@@ -46,9 +46,9 @@ describe('Audit Engine', () => {
   });
 
   it('handles empty stack gracefully', () => {
-    const result = runAudit([]);
-    expect(result.totalMonthlySavings).toBe(0);
-    expect(result.recommendations.length).toBe(0);
-    expect(result.isHighSavings).toBe(false);
+    const res = runAudit([]);
+    expect(res.totalMonthlySavings).toBe(0);
+    expect(res.recommendations.length).toBe(0);
+    expect(res.isHighSavings).toBe(false);
   });
 });

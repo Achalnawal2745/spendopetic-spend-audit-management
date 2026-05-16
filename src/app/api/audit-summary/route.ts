@@ -33,11 +33,13 @@ export async function POST(req: Request) {
     const text = response.text();
 
     return NextResponse.json({ summary: text });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error('Gemini API Error:', error);
     
+    const err = error as { status?: number; message?: string };
+    
     // If it's a rate limit (429) error, show a specific message
-    if (error.status === 429 || (error.message && error.message.includes('429'))) {
+    if (err.status === 429 || (err.message && err.message.includes('429'))) {
       return NextResponse.json({ 
         summary: "The AI analyst is currently busy (Rate Limit). Please check the detailed breakdown below for your savings opportunities." 
       });
