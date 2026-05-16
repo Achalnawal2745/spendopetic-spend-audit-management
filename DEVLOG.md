@@ -30,16 +30,16 @@
 
 ## Day 5 — 2026-05-14
 **Hours worked:** 5
-**What I did:** Integrated Anthropic's API for the personalized summary. Added fallback logic for API failures. Created `PROMPTS.md`.
+**What I did:** Integrated Google's Gemini 2.0 Flash API for the personalized summary. Added fallback logic for API failures. Created `PROMPTS.md`.
 **What I learned:** Prompt engineering for "finance-literate" summaries requires specific constraints to avoid generic advice.
-**Blockers / what I'm stuck on:** Rate limiting on the Anthropic free tier during testing.
+**Blockers / what I'm stuck on:** Handling asynchronous API responses in the server component.
 **Plan for tomorrow:** Lead capture and email integration.
 
 ## Day 6 — 2026-05-15
 **Hours worked:** 6
 **What I did:** Setup Supabase for lead storage. Integrated Resend for transactional emails. Added "Shareable URL" functionality using Next.js Dynamic Routes.
 **What I learned:** OG Image generation is critical for the "viral loop" mentioned in the PDF.
-**Blockers / what I'm stuck on:** Debugging the Resend API key configuration.
+**Blockers / what I'm stuck on:** Ensuring the dynamic shareable routes correctly fetch data from Supabase.
 **Plan for tomorrow:** Final polish, Lighthouse optimization, and documentation.
 
 ## Day 7 — 2026-05-16

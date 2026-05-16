@@ -31,11 +31,11 @@ export async function POST(req: Request) {
       await resend.emails.send({
         from: 'Auditor <onboarding@resend.dev>',
         to: email,
-        subject: 'Your AI Spend Audit Results',
+        subject: 'Your SpendOptic Audit Results',
         html: `
           <h1>Your Audit is Ready</h1>
           <p>We identified $${auditData.totalAnnualSavings} in annual savings!</p>
-          <p>View your full report here: <a href="https://ai-spend-audit.vercel.app/audit/${auditId}">View Report</a></p>
+          <p>View your full report here: <a href="https://spendoptic.vercel.app/audit/${auditId}">View Report</a></p>
           <br/>
           <p>A Credex consultant will reach out shortly to discuss your savings.</p>
         `

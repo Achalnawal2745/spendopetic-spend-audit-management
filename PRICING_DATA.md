@@ -1,6 +1,6 @@
 # Pricing Data
 
-This document contains the verified pricing for AI tools supported by the AI Spend Audit tool. All prices are current as of May 16, 2026.
+This document contains the verified pricing for AI tools supported by SpendOptic. All prices are current as of May 16, 2026.
 
 ## Cursor
 - **Hobby:** $0/mo — [https://cursor.com/pricing](https://cursor.com/pricing) — verified 2026-05-16

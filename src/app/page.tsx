@@ -59,7 +59,7 @@ export default function Home() {
         <div className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <div>
             <span style={{ fontWeight: '800', fontSize: '1.2rem', color: 'var(--primary)' }}>CREDEX</span>
-            <span style={{ marginLeft: '1rem', color: 'var(--text-muted)' }}>© 2026 AI Spend Audit</span>
+            <span style={{ marginLeft: '1rem', color: 'var(--text-muted)' }}>© 2026 SpendOptic</span>
           </div>
           <div style={{ display: 'flex', gap: '2rem', color: 'var(--text-muted)' }}>
             <a href="#" className="hover-white">Privacy</a>

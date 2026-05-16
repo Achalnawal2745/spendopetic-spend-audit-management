@@ -5,10 +5,10 @@ export const metadata: Metadata = {
   title: "SpendOptic | Clarity for Your AI Infrastructure Costs",
   description: "Get an instant, data-backed audit of your AI spend and identify thousands in annual savings. The 'Mint' for AI infrastructure.",
   openGraph: {
-    title: "AI Spend Audit | Stop Overpaying for AI Tools",
+    title: "SpendOptic | Clarity for Your AI Infrastructure Costs",
     description: "Get an instant, data-backed audit of your AI spend and identify thousands in annual savings.",
     url: "https://ai-spend-audit.vercel.app",
-    siteName: "AI Spend Audit",
+    siteName: "SpendOptic",
     images: [
       {
         url: "https://ai-spend-audit.vercel.app/og-image.png",
