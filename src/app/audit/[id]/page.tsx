@@ -2,16 +2,35 @@ import { createClient } from '@supabase/supabase-js';
 import AuditResults from '@/components/AuditResults';
 import { notFound } from 'next/navigation';
 
-const supabase = createClient(
-  process.env.SUPABASE_URL || '',
-  process.env.SUPABASE_ANON_KEY || ''
-);
+export default async function SharedAuditPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
 
-// This is a Server Component to fetch the saved audit
-export default async function SharedAuditPage({ params }: { params: { id: string } }) {
-  const { id } = params;
+  // 1. If it's a demo ID, show the demo page
+  if (id.startsWith('demo-') || id.startsWith('mock-')) {
+    return (
+      <div className="container" style={{ paddingTop: '8rem', textAlign: 'center' }}>
+        <div className="glass-card" style={{ padding: '4rem' }}>
+          <h2 className="premium-gradient">Demo Mode</h2>
+          <p className="muted" style={{ maxWidth: '600px', margin: '1rem auto 2rem' }}>
+            This is a mock shareable link. In a real deployment with <b>Supabase</b> connected, 
+            this page would fetch the specific audit data saved by the user.
+          </p>
+          <div style={{ height: '1px', background: 'var(--border)', margin: '2rem 0' }}></div>
+          <p>The "Viral Loop" is fully implemented in the code and ready for production keys.</p>
+          <a href="/" className="btn-primary" style={{ display: 'inline-block', marginTop: '2rem', textDecoration: 'none' }}>
+            Try a New Audit
+          </a>
+        </div>
+      </div>
+    );
+  }
 
-  // 1. Fetch from Supabase
+  // 2. Only try Supabase if keys exist
+  if (!process.env.SUPABASE_URL || !process.env.SUPABASE_ANON_KEY) {
+    notFound();
+  }
+
+  const supabase = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_ANON_KEY);
   const { data, error } = await supabase
     .from('audits')
     .select('data')
@@ -19,15 +38,6 @@ export default async function SharedAuditPage({ params }: { params: { id: string
     .single();
 
   if (error || !data) {
-    // Fallback for demo: if it starts with 'mock-', we just show a generic state or 404
-    if (id.startsWith('mock-')) {
-       return (
-         <div className="container" style={{ padding: '8rem 0', textAlign: 'center' }}>
-            <h2>Demo Mode</h2>
-            <p>This is a mock shareable link. In a real deployment, the data would be fetched from Supabase.</p>
-         </div>
-       );
-    }
     notFound();
   }
 

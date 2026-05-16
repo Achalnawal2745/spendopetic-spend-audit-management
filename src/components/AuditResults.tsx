@@ -14,9 +14,20 @@ export default function AuditResults({ result, onReset }: { result: AuditResult,
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ auditData: result })
         });
+        
+        if (!res.ok) {
+          throw new Error('API returned an error page');
+        }
+
+        const contentType = res.headers.get("content-type");
+        if (!contentType || !contentType.includes("application/json")) {
+          throw new Error("API did not return JSON");
+        }
+
         const data = await res.json();
-        setSummary(data.summary);
+        setSummary(data.summary || "We've identified significant savings opportunities.");
       } catch (err) {
+        console.error('Fetch Summary Error:', err);
         setSummary("We've identified significant savings opportunities. Review the breakdown below.");
       }
     }
@@ -38,10 +49,21 @@ export default function AuditResults({ result, onReset }: { result: AuditResult,
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, auditData: result })
       });
+
+      if (!res.ok) {
+        throw new Error('Save API returned an error page');
+      }
+
+      const contentType = res.headers.get("content-type");
+      if (!contentType || !contentType.includes("application/json")) {
+        throw new Error("Save API did not return JSON");
+      }
+
       const data = await res.json();
       setShareId(data.id);
     } catch (err) {
-      console.error(err);
+      console.error('Save Audit Error:', err);
+      alert('Could not save the report. Please check your internet connection or try again later.');
     } finally {
       setIsSaving(false);
     }

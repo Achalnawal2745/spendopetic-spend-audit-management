@@ -33,10 +33,18 @@ export async function POST(req: Request) {
     const text = response.text();
 
     return NextResponse.json({ summary: text });
-  } catch (error) {
-    console.error("Gemini API Error:", error);
+  } catch (error: any) {
+    console.error('Gemini API Error:', error);
+    
+    // If it's a rate limit (429) error, show a specific message
+    if (error.status === 429 || (error.message && error.message.includes('429'))) {
+      return NextResponse.json({ 
+        summary: "The AI analyst is currently busy (Rate Limit). Please check the detailed breakdown below for your savings opportunities." 
+      });
+    }
+
     return NextResponse.json({ 
-      summary: "We've identified significant savings opportunities for your AI stack. Review the per-tool breakdown below for specific optimization steps." 
+      summary: "AI Summary is currently unavailable. Review the breakdown below for specific recommendations." 
     });
   }
 }
